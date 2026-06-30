@@ -51,17 +51,11 @@ const loginController = async (req, res) => {
 
     const dataToWrite = {token: response.data.token};
 
-    if (!fs.existsSync(dirPath)) {
-        fs.mkdirSync(dirPath, { recursive: true }); 
-      }
+    // if (!fs.existsSync(dirPath)) {
+    //     fs.mkdirSync(dirPath, { recursive: true }); 
+    //   }
 
-    fs.writeFile(filePath, JSON.stringify(dataToWrite, null, 2), (err) => {
-    if (err) {
-        return res.status(500).json({ message: 'Error writing to file' });
-    }
-    
     res.status(response.status).send({ data: response.data, token: response.token });
-    });
 
     } catch (error) {
         console.error('Error sending data to data-service:', error);

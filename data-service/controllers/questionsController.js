@@ -7,7 +7,7 @@ const insertQuestion = async (req, res) => {
    try {
         const createdAt = moment().format('YYYY-MM-DD HH:mm:ss');
         const question = {
-            user_id: req.body.user_id,
+            user_id: req.body.userId,
             text: req.body.text,
             created_at: createdAt
         }

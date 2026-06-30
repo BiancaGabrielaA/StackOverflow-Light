@@ -37,19 +37,29 @@ const loginController = async (req, res) => {
         const userData = await AuthService.findUserByEmail(req.body.email);
 
         if(userData.length === 0) {
+            console.log("not found");
             return res.status(404).json({ Status: "Error", Error: "Wrong email or password." });
         }
+        console.log("userData ", userData);
         
         const isPasswordCorrect = await bcrypt.compare(
             req.body.password, 
-             userData[0].password
+            userData[0].password
         );
 
         if(!isPasswordCorrect){
+            console.log("password not correct");
             return res.status(401).json({ Status: "Error", Error: "Wrong email or password." });
         } 
 
-        const token = jwt.sign(req.body, process.env.JWT_SECRET, {expiresIn: '2h' });
+        const token = jwt.sign(
+            {
+                id: userData[0].id,
+                email: userData[0].email
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: '2h' }
+            );
         return res.status(200).json({message: "Success", data: userData[0].username, token: token})
     } catch (error) {
         res.status(500).json({ message: 'Internal server error' });

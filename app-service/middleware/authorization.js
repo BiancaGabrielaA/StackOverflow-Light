@@ -12,9 +12,13 @@ const authorization = (req, res, next) => {
   const cleanToken = token.startsWith('Bearer ') ? token.slice(7, token.length) : token;
   
   jwt.verify(cleanToken, process.env.JWT_SECRET, (err, decoded) => {
-    // if (err) {
-    //   return res.status(401).json({ message: 'Failed to authenticate token' });
-    // }
+    if (err) {
+      return res.status(401).json({
+        message: 'Failed to authenticate token',
+        error: err.message,
+        name: err.name
+      });
+    }
 
     req.user = decoded;
     next();

@@ -27,6 +27,7 @@ services:
       DB_NAME: personaldb
       DB_USER: root
       DB_PASSWORD: mysql123
+      JWT_SECRET: stacksupersecretkey
     ports: 
       - 8000:8000
     depends_on:
@@ -39,6 +40,7 @@ services:
     container_name: 'auth-service'
     environment:
       DATA_SERVICE_URL: http://data-service:8000
+      JWT_SECRET: stacksupersecretkey
     volumes: 
       - '/usr/src/app'
     ports: 
@@ -58,6 +60,7 @@ services:
     environment:
       AUTH_SERVICE_URL: http://auth-service:8088 
       DATA_SERVICE_URL: http://data-service:8000
+      JWT_SECRET: stacksupersecretkey
     depends_on:
       mysql:
         condition: service_healthy

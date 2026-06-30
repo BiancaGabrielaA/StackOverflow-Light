@@ -25,13 +25,21 @@ const getQuestion = async (req, res) => {
 
 const insertQuestion = async (req, res) => {
     try {
-        const response = await axios.post(`${process.env.DATA_SERVICE_URL}/questions/add`, req.body, {
-            headers: { 'Content-Type': 'application/json' },
+        const response = await axios.post(`${process.env.DATA_SERVICE_URL}/questions/add`, {
+            ...req.body,
+            userId: req.user.id
+        }, {
+            headers: { 
+                'Content-Type': 'application/json',
+                'Authorization': req.headers.authorization
+            },
         });
-
         res.status(response.status).send(response.message);
     } catch (error) {
-        res.status(500).send('Error saving data to database ');
+        return res.status(500).json({
+            message: 'Error saving data to database',
+            error: error.response?.data || error.message
+        });
     }
 }
 
