@@ -89,7 +89,7 @@ const addAnswerQuestion = async (req, res) => {
         const answer = {
             question_id: req.params.id,
             text: req.body.text,
-            user_id: req.body.user_id,
+            user_id: req.body.userId,
             createdAt: createdAt
         }
 

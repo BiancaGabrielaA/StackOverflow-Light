@@ -69,7 +69,10 @@ const voteQuestion = async (req, res) => {
 
 const answerQuestion = async (req, res) => {
     try {
-        const response = await axios.post(`${process.env.DATA_SERVICE_URL}/questions/answer/${req.params.id}`,  req.body, {
+        const response = await axios.post(`${process.env.DATA_SERVICE_URL}/questions/answer/${req.params.id}`,  {
+            ...req.body,
+            userId: req.user.id
+        }, {
             headers: { 'Content-Type': 'application/json' },
         });
         res.status(response.status).send(response.data);
