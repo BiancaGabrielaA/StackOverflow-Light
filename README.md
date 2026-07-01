@@ -26,7 +26,7 @@ The `docker-compose.yml` file is configured to set up the necessary services:
 
 2. **Clone the Repository**: Clone the repository to your local machine using the following command:
    ```bash
-   git clone https://github.com/BiancaGabriela06/Stackoverflow-Light
+   git clone https://github.com/BiancaGabrielaA/StackOverflow-Light.git
 
 3. **Navigate to the Project Directory**
 
@@ -49,7 +49,6 @@ To test the routes I used VSC Extension Thunder.
   - **Request Body**:
     ```json
     {
-      "user_id": 1,
       "text": "How to implement JWT authentication in Node.js?"
     }
     ```
@@ -116,7 +115,6 @@ To test the routes I used VSC Extension Thunder.
     ```json
     {
       "question_id": 1,
-      "user_id": 2,
       "text": "You can implement JWT authentication using libraries like jsonwebtoken in Node.js."
     }
     ```
@@ -131,7 +129,6 @@ To test the routes I used VSC Extension Thunder.
   - **Request Body**:
     ```json
     {
-      "user_id": 2,
       "vote_type": 0  // can be 1 for 'upvote' or 0 for 'downvote'
     }
     ```
